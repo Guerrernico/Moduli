@@ -1,5 +1,5 @@
 // Settings start
-const baseUrl = "https://www.mangaworld.mx"; // Includi 'https://' all'inizio, non aggiungere "/" alla fine
+const baseUrl = "https://www.mangaworld.me"; // Includi 'https://' all'inizio, non aggiungere "/" alla fine
 // Settings end
 
 async function mwFetch(url, options = { headers: {}, method: "GET", body: null, encoding: "utf-8" }) {
@@ -30,8 +30,9 @@ async function searchResults(keyword) {
         const response = await mwFetch(`${baseUrl}/archive?keyword=${encodeURIComponent(keyword)}`);
         const html = await response.text();
 
-        // Each result card: <a class="thumb ..." href=URL title="TITLE"><img src=IMG ...>
-        const entryRegex = /<a class="thumb[^>]*?href=([^\s>]+)[^>]*?title="([^"]*)"[^>]*?>\s*<img src=([^\s>]+)/g;
+        // Each result card (redesigned site, Dec 2026): <a class="card-cover"
+        // href="URL" ... title="TITLE"><img src="IMG" ...>
+        const entryRegex = /<a class="card-cover" href="([^"]+)"[^>]*title="([^"]*)"[^>]*>\s*<img src="([^"]+)"/g;
         let match;
         while ((match = entryRegex.exec(html)) !== null) {
             results.push({
@@ -55,8 +56,9 @@ async function extractChapters(url) {
         const response = await mwFetch(url);
         const html = await response.text();
 
-        // <a class=chap href=URL title="..."><span class=d-inline-block>Capitolo N</span><i ...>DATE</i>
-        const chapterRegex = /<a class=chap href=([^\s>]+)[^>]*>\s*<span class=d-inline-block>Capitolo ([\d.]+)<\/span><i[^>]*>([^<]*)<\/i>/g;
+        // <a class="ch" href="URL" title="..."><span class="ch-label"><span
+        // class="ch-name">Capitolo N</span></span><span class="ch-date">DATE</span>
+        const chapterRegex = /<a class="ch" href="([^"]+)"[^>]*>\s*<span class="ch-label"><span class="ch-name">Capitolo ([\d.]+)<\/span><\/span>\s*<span class="ch-date">([^<]*)<\/span>/g;
         let match;
         while ((match = chapterRegex.exec(html)) !== null) {
             chapters.push({
@@ -83,7 +85,8 @@ async function extractPages(url) {
         const response = await mwFetch(readUrl);
         const html = await response.text();
 
-        const pageRegex = /<img id=page-\d+ class="page-image[^"]*" src=([^\s>]+)>/g;
+        // <img class="reader-page" src="URL" ...>
+        const pageRegex = /<img class="reader-page" src="([^"]+)"/g;
         let match;
         while ((match = pageRegex.exec(html)) !== null) {
             pages.push(match[1]);

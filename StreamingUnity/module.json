@@ -2,15 +2,15 @@
   "sourceName": "StreamingUnity",
   "iconUrl": "https://play-lh.googleusercontent.com/-BHc2mPj6oRWk0cjwMn5oYSd7rYl5RW1xn8BWdizIHBuh4cBQ6ev_EsxmA4Trt0o2jQ",
   "author": {
-    "name": "GN",
-    "icon": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRQPQ1qIiALbM3xDWGsuJzu6ItaQGwb9ICRRw&s"
+    "name": "xdfkenny & sobet & alessio",
+    "icon": "https://yt3.googleusercontent.com/NHr6Y6qhYIUeoyIBdgeEYArXI1_ebVcLAuf562jPB6WSFTunOwPVuWC90eAG1zmeD6_Wy9_0mTs=s160-c-k-c0x00ffffff-no-rj"
   },
-  "version": "10000000",
+  "version": "10000004",
   "language": "Italian",
   "streamType": "HLS",
   "quality": "1080p",
-  "baseUrl": "https://streamingcommunityz.us/it",
-  "searchBaseUrl": "https://streamingcommunityz.us/it/archive?title=%s",
+  "baseUrl": "https://streamingcommunityz.nexus/it",
+  "searchBaseUrl": "https://streamingcommunityz.nexus/it/archive?search=%s",
   "scriptUrl": "https://raw.githubusercontent.com/Guerrernico/Moduli/refs/heads/main/StreamingUnity/script.js",
   "asyncJS": true,
   "type": "shows/movies",
